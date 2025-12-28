@@ -1,0 +1,77 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background: transparent;
+}
+
+#prompt {
+  position: absolute;
+  transform: translate(-50%, -100%) scale(0.95);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 12px;
+
+  background: rgba(15,15,15,0.9);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+
+  opacity: 0;
+  transition: all 0.25s ease;
+}
+
+#prompt.show {
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+}
+
+#prompt.inactive {
+  opacity: 0.55;
+  transform: translate(-50%, -100%) scale(0.96);
+}
+
+#prompt.inactive .key {
+  animation: none;
+  filter: grayscale(0.6);
+}
+
+
+/* BOTÃO */
+.key {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation: pulse 1.6s infinite;
+}
+
+/* TEXTO */
+.text {
+  font-size: 14px;
+  color: #eaeaea;
+}
+
+/* PULSE */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+}
+
+/* TIPOS */
+#prompt.job .key { background: #1e88e5; }
+#prompt.door .key { background: #43a047; }
+#prompt.shop .key { background: #fbc02d; color: #000; }
+#prompt.default .key { background: #607d8b; }
